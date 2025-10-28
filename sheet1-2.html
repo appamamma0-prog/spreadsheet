@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Sheet Auto Refresh</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #000;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="sheet" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQT6MHhNiwNBJ9JvtDygSqQ7lD9-UPWAjX9i0Z9gHXHNcnnwQo1IwjAaGJ9xv6XWxf4uTaaSTip6zB_/pubhtml?gid=0&single=true&widget=true&headers=false" loading="eager"></iframe>
+  <script>
+    const iframe = document.getElementById('sheet');
+    const base = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQT6MHhNiwNBJ9JvtDygSqQ7lD9-UPWAjX9i0Z9gHXHNcnnwQo1IwjAaGJ9xv6XWxf4uTaaSTip6zB_/pubhtml?gid=0&single=true&widget=true&headers=false".split('#')[0];
+    setInterval(() => {
+      const sep = base.includes('?') ? '&' : '?';
+      iframe.src = base + sep + 't=' + Date.now();
+    }, 1000);
+  </script>
+</body>
+</html>
